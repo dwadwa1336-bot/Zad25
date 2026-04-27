@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Zadanie Paweł Adamczyk</title>
+    <style>
+        /* Stylizacja podstawowa */
+        #kontener {
+            width: 50px;
+            height: 50px;
+            border: 1px solid black;
+            font-size: 10px; /* Mała czcionka, żeby się mieściła */
+        }
+        #artykul {
+            width: 100px;
+            display: block;
+            margin-top: 20px;
+        }
+        #liczba {
+            border: 1px solid red;
+            min-height: 20px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="kontener">Paweł Adamczyk</div>
+
+    <p class="wyroznione">Radom</p>
+
+    <input type="text" id="artykul">
+    <div id="liczba"></div>
+
+    <script>
+        // --- LOGIKA DLA DIVA (KONTENER) ---
+        const kontener = document.getElementById('kontener');
+
+        // Kliknięcie -> losowy kolor
+        kontener.onclick = function() {
+            let kolor = "#" + Math.floor(Math.random()*16777215).toString(16);
+            this.style.backgroundColor = kolor;
+        };
+
+        // Najechanie myszką -> czcionka x2
+        kontener.onmouseenter = function() {
+            this.style.fontSize = "20px";
+        };
+
+        // Zabranie myszki -> czcionka wraca
+        kontener.onmouseleave = function() {
+            this.style.fontSize = "10px";
+        };
+
+
+        // --- LOGIKA DLA PARAGRAFU ---
+        const p = document.querySelector('.wyroznione');
+
+        // Dwukrotne kliknięcie -> zmiana na powiat
+        p.ondblclick = function() {
+            this.innerHTML = "powiat radomski";
+        };
+
+        // Najechanie -> wypisz w konsoli (F12)
+        p.onmouseenter = function() {
+            console.log(this.innerHTML);
+        };
+
+
+        // --- LOGIKA DLA POLA TEKSTOWEGO ---
+        const inp = document.getElementById('artykul');
+        const divLiczba = document.getElementById('liczba');
+
+        inp.onkeydown = function(e) {
+            // Zwiększ szerokość inputa o 1px
+            let szerokosc = inp.offsetWidth;
+            inp.style.width = (szerokosc + 1) + "px";
+
+            // Jeśli wciśnięty klawisz to cyfra (0-9)
+            if (e.key >= '0' && e.key <= '9') {
+                divLiczba.innerHTML += e.key;
+            }
+        };
+    </script>
+
+</body>
+</html>
